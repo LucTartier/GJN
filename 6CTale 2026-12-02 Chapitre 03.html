@@ -1,0 +1,2243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Corrigé détaillé — Cinétique de la réaction CaCO₃ + HCl</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing style) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --outline-control: #b8b3a6;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e6eff2;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fdecea;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-soft: #e6f2ec;
+      --warning: #9a5b00;
+
+      /* Focus */
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Apparatus schematic tokens */
+      --glass-fill: #f6f9fa;
+      --liquid-fill: #d8eaf0;
+      --gas-tint: #fdf3d7;
+      --solid-fill: #c9c3b5;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.35rem + 2.6vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Dossier bar & editorial headers */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    h1.hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      margin: 0;
+      color: var(--on-surface);
+      max-width: 24ch;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-md) 0 0;
+      max-width: 65ch;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .section-lead {
+      margin: 0 0 var(--space-lg);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    /* Toolbar and buttons */
+    .hero-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    .progress-readout {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .progress-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .progress-count {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--secondary);
+    }
+    .progress-track {
+      width: 140px;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .btn {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-control);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+    .btn-tab {
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+      font-size: 0.85rem;
+    }
+    .btn-tab:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-tab.active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Briefing figure cards & callout boxes */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .equation-banner {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 4px solid var(--primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .equation-display {
+      font-size: 1.15rem;
+      padding: var(--space-md) 0;
+      overflow-x: auto;
+    }
+
+    /* Key params strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .kpi-tile {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+    }
+    .kpi-note {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+    }
+
+    /* Apparatus section */
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .schematic-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .schematic-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .schematic-title {
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin: 0;
+    }
+    .tag-chip {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+    }
+    .tag-chip.blue {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .schematic-svg-wrap {
+      width: 100%;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+    .schematic-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Interactive time scrubber */
+    .scrubber-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .scrubber-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: end;
+    }
+    .control-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    .live-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .live-metric {
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border-top: 2px solid var(--secondary);
+    }
+    .live-metric.gold {
+      border-top-color: var(--data-2);
+    }
+    .live-metric.green {
+      border-top-color: var(--data-3);
+    }
+    .live-metric-val {
+      font-family: var(--font-label);
+      font-size: 1.05rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Data tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: var(--space-md) 0;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+    }
+    table.data-table th,
+    table.data-table td {
+      padding: var(--space-sm) var(--space-md);
+      text-align: right;
+      border-bottom: 1px solid var(--outline-variant);
+      white-space: nowrap;
+    }
+    table.data-table th:first-child,
+    table.data-table td:first-child {
+      text-align: left;
+      font-weight: 600;
+      color: var(--on-surface);
+      background: var(--surface-container);
+    }
+    table.data-table thead th {
+      border-bottom: var(--section-rule);
+      font-weight: 600;
+      color: var(--on-surface);
+      background: var(--surface-container);
+    }
+    table.data-table td.missing-cell {
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+      font-weight: 700;
+    }
+    table.data-table td.revealed-cell {
+      background: var(--positive-soft);
+      color: var(--positive);
+      font-weight: 700;
+    }
+
+    /* Question blocks */
+    .question-block {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .question-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .question-id-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-primary);
+      background: var(--secondary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .question-title {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .points-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .enonce-box {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      padding: var(--space-sm) 0;
+      max-width: 68ch;
+    }
+    .enonce-box p {
+      margin: 0 0 var(--space-sm);
+    }
+    .enonce-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Course reminder box */
+    .rappel-cours {
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+    .rappel-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xs);
+    }
+    .rappel-cours p, .rappel-cours ul {
+      margin: var(--space-xs) 0 0;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      max-width: 68ch;
+    }
+    .rappel-cours ul {
+      padding-left: var(--space-lg);
+    }
+
+    /* Self-check widget for Q1 */
+    .check-widget {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+    .input-field {
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline-control);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      width: 170px;
+    }
+    .feedback-inline {
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      min-height: 28px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .feedback-inline.ok {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+    .feedback-inline.warn {
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+    }
+    .feedback-inline.err {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+
+    /* Progressive disclosure details */
+    details.answer-disclosure {
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      overflow: hidden;
+    }
+    details.answer-disclosure[open] {
+      border-color: var(--secondary);
+    }
+    details.answer-disclosure summary {
+      list-style: none;
+      cursor: pointer;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      user-select: none;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    details.answer-disclosure summary::-webkit-details-marker {
+      display: none;
+    }
+    details.answer-disclosure summary:hover {
+      background: var(--surface-container-high);
+    }
+    details.answer-disclosure[open] summary {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .summary-left {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .summary-status {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    details.answer-disclosure[open] .summary-status {
+      color: var(--secondary);
+    }
+    .answer-body {
+      padding: var(--space-lg);
+      background: var(--surface-container-low);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .answer-step {
+      border-left: 2px solid var(--outline-variant);
+      padding-left: var(--space-md);
+    }
+    .answer-step-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+    .result-callout {
+      background: var(--positive-soft);
+      border-left: 4px solid var(--positive);
+      padding: var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* Tableau d'avancement */
+    table.avancement-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      margin: var(--space-xs) 0;
+    }
+    table.avancement-table th,
+    table.avancement-table td {
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-md);
+      text-align: center;
+    }
+    table.avancement-table thead th {
+      background: var(--surface-container);
+      font-family: var(--font-body);
+      font-weight: 600;
+    }
+    table.avancement-table td:first-child,
+    table.avancement-table th:first-child {
+      text-align: left;
+      font-weight: 600;
+      background: var(--surface-container);
+    }
+
+    /* Interactive Chart Hub */
+    .chart-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .chart-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      min-height: 430px;
+      height: 440px;
+    }
+    .tangent-explorer {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .tangent-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+    }
+    .chart-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Synthesis grid */
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .pitfall-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .pitfall-card h3 {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      margin: var(--space-xs) 0 var(--space-sm);
+    }
+
+    /* Footer */
+    .doc-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Container & responsive rules */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .live-metrics { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .scrubber-row,
+      .tangent-explorer {
+        grid-template-columns: 1fr;
+      }
+      .chart-container {
+        min-height: 340px;
+        height: 350px;
+      }
+      .answer-body {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- EN-TÊTE DOSSIER -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">Terminale · Spécialité Physique-Chimie</span>
+          <span class="dossier-meta">Devoir 6C · Suivi temporel d'une transformation · Barème 20 pts</span>
+        </div>
+        <span class="dossier-meta">Corrigé méthodologique</span>
+      </div>
+
+      <h1 class="hero-title">Cinétique de la réaction entre le carbonate de calcium et l'acide chlorhydrique</h1>
+      <p class="standfirst">
+        Corrigé détaillé et interactif de l'épreuve : comparaison expérimentale du suivi par manométrie et par pH-métrie, construction de l'avancement, temps de demi-réaction $t_{1/2}$ et vitesses volumiques de réaction.
+      </p>
+
+      <div class="hero-controls">
+        <div class="progress-readout">
+          <span class="progress-label">Progression des réponses</span>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <span class="progress-count" id="progress-count">0 / 7 révélées</span>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="toggleAllAnswers(true)">
+            <i data-lucide="chevrons-down" aria-hidden="true"></i>
+            Tout déplier
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="toggleAllAnswers(false)">
+            <i data-lucide="chevrons-up" aria-hidden="true"></i>
+            Tout replier
+          </button>
+        </div>
+      </div>
+
+      <!-- ÉNONCÉ GÉNÉRAL -->
+      <section class="equation-banner" aria-labelledby="enonce-general-title">
+        <div class="dossier-meta" id="enonce-general-title">Énoncé général et données expérimentales</div>
+        <p>
+          On suit l'évolution de la réaction entre le carbonate de calcium solide $\text{CaCO}_3(s)$ et un volume $V = 100\text{ mL}$ d'une solution d'acide chlorhydrique $(\text{H}^+(aq) + \text{Cl}^-(aq))$ de concentration molaire $c = 0{,}10\text{ mol}\cdot\text{L}^{-1}$. L'équation de la réaction s'écrit :
+        </p>
+        <div class="equation-display">
+          $$\text{CaCO}_3(s) + 2\,\text{H}^+(aq) \longrightarrow \text{CO}_2(g) + \text{H}_2\text{O}(l) + \text{Ca}^{2+}(aq)$$
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-tile">
+            <div class="kpi-label">Volume de solution</div>
+            <div class="kpi-value">100 mL</div>
+            <div class="kpi-note">$V = 0{,}100\text{ L}$</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-label">Concentration acide</div>
+            <div class="kpi-value">0,10 mol/L</div>
+            <div class="kpi-note">$[\text{H}^+]_0 = c$</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-label">Volume phase gazeuse</div>
+            <div class="kpi-value">1,0 L</div>
+            <div class="kpi-note">$V_{\text{gaz}} = 1{,}0 \times 10^{-3}\text{ m}^3$</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-label">Température &amp; R</div>
+            <div class="kpi-value">298 K</div>
+            <div class="kpi-note">$\theta = 25\,^\circ\text{C}$ · $R = 8{,}31\text{ S.I.}$</div>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <!-- SECTION 01 : SCHÉMAS DES MONTAGES EXPÉRIMENTAUX -->
+    <section aria-labelledby="sec-montages-title">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">01 · Montages</span>
+          <span class="dossier-meta">Méthodes physiques de suivi cinétique</span>
+        </div>
+      </div>
+      <h2 class="section-title" id="sec-montages-title">Deux méthodes complémentaires pour mesurer le même avancement</h2>
+      <p class="section-lead">
+        Faites glisser le curseur temporel ci-dessous pour observer simultanément l'augmentation de pression du dioxyde de carbone dégagé (Expérience 1) et la diminution d'acidité liée à la consommation des ions $\text{H}^+(aq)$ (Expérience 2).
+      </p>
+
+      <div class="card-grid-2">
+        <!-- Montage 1 : Manométrie -->
+        <article class="schematic-card">
+          <div class="schematic-header">
+            <h3 class="schematic-title">Expérience 1 : Suivi par manométrie</h3>
+            <span class="tag-chip">Produit $\text{CO}_2(g)$</span>
+          </div>
+          <div class="schematic-svg-wrap">
+            <svg class="schematic-svg" viewBox="0 0 420 265" role="img" aria-label="Schéma du montage par manométrie mesurant la pression de CO2">
+              <!-- Thermostat bath frame -->
+              <rect x="18" y="135" width="210" height="115" rx="4" fill="none" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <text x="26" y="242" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">Milieu thermostaté : T = 298 K</text>
+
+              <!-- Erlenmeyer flask -->
+              <path d="M 98 65 L 98 105 L 52 215 Q 48 225 60 225 L 184 225 Q 196 225 192 215 L 146 105 L 146 65 Z" fill="var(--glass-fill)" stroke="var(--outline)" stroke-width="2"/>
+              <!-- Gas zone inside flask -->
+              <path d="M 99 67 L 99 105 L 70 175 L 174 175 L 145 105 L 145 67 Z" fill="var(--gas-tint)" opacity="0.65"/>
+              <!-- Liquid solution V = 100 mL -->
+              <path d="M 70 175 L 54 215 Q 50 223 60 223 L 184 223 Q 194 223 190 215 L 174 175 Z" fill="var(--liquid-fill)" stroke="var(--secondary)" stroke-width="1.2"/>
+              <!-- Solid CaCO3 grains -->
+              <g id="svg-caco3-1" fill="var(--solid-fill)" stroke="var(--on-surface-variant)" stroke-width="1">
+                <polygon points="96,220 105,212 115,219 108,222"/>
+                <polygon points="118,221 127,213 137,220 129,222"/>
+                <polygon points="139,220 147,215 154,221"/>
+              </g>
+              <!-- Rising CO2 bubbles -->
+              <g id="svg-bubbles" fill="var(--surface-container-low)" stroke="var(--data-2)" stroke-width="1.3">
+                <circle cx="110" cy="196" r="3"/>
+                <circle cx="128" cy="186" r="4"/>
+                <circle cx="119" cy="162" r="3"/>
+                <circle cx="134" cy="144" r="3.5"/>
+                <circle cx="115" cy="122" r="2.5"/>
+              </g>
+
+              <!-- Stopper & tube -->
+              <rect x="94" y="52" width="56" height="16" rx="2" fill="var(--on-surface-variant)"/>
+              <path d="M 122 52 L 122 26 L 285 26 L 285 78" fill="none" stroke="var(--outline)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M 122 52 L 122 26 L 285 26 L 285 78" fill="none" stroke="var(--glass-fill)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <!-- Differential pressure sensor / manometer -->
+              <rect x="238" y="78" width="158" height="92" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="317" y="98" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface-variant)">MANOMÈTRE (ΔP)</text>
+              <rect x="252" y="106" width="130" height="38" rx="3" fill="var(--primary)"/>
+              <text id="svg-mano-readout" x="317" y="131" text-anchor="middle" font-family="var(--font-label)" font-size="16" font-weight="600" fill="var(--primary-container)">0 Pa</text>
+              <text x="317" y="160" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">Référence : 1013 hPa</text>
+
+              <!-- Labels with leader lines -->
+              <text x="200" y="198" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">V = 100 mL</text>
+              <text x="162" y="132" font-family="var(--font-label)" font-size="11" fill="var(--tertiary)">V_gaz = 1,0 L</text>
+              <text x="242" y="205" font-family="var(--font-body)" font-size="12" fill="var(--on-surface)">CaCO₃(s) + H⁺(aq)</text>
+            </svg>
+          </div>
+          <p class="chart-caption">
+            Le capteur différentiel mesure la surpression $P_{\text{CO}_2} = P_{\text{totale}} - P_{\text{atm}}$ due au gaz $\text{CO}_2$ formé dans le volume gazeux constant $V_{\text{gaz}} = 1{,}0\text{ L}$.
+          </p>
+        </article>
+
+        <!-- Montage 2 : pH-métrie -->
+        <article class="schematic-card">
+          <div class="schematic-header">
+            <h3 class="schematic-title">Expérience 2 : Suivi en ions $\text{H}^+(aq)$</h3>
+            <span class="tag-chip blue">Réactif $\text{H}^+(aq)$</span>
+          </div>
+          <div class="schematic-svg-wrap">
+            <svg class="schematic-svg" viewBox="0 0 420 265" role="img" aria-label="Schéma du montage par pH-métrie mesurant la concentration en ions H+">
+              <!-- Magnetic stirrer base -->
+              <rect x="52" y="218" width="160" height="28" rx="4" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.8"/>
+              <circle cx="82" cy="232" r="5" fill="var(--secondary)"/>
+              <text x="140" y="236" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface)">AGITATEUR MAGNÉTIQUE</text>
+
+              <!-- Beaker (open to air) -->
+              <path d="M 68 85 L 68 214 Q 68 218 74 218 L 190 218 Q 196 218 196 214 L 196 85" fill="var(--glass-fill)" stroke="var(--outline)" stroke-width="2"/>
+              <!-- Liquid -->
+              <rect x="70" y="132" width="124" height="84" fill="var(--liquid-fill)" stroke="var(--secondary)" stroke-width="1.2"/>
+              <!-- Stir bar -->
+              <rect x="116" y="208" width="32" height="7" rx="3.5" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.4"/>
+              <!-- Solid CaCO3 -->
+              <g id="svg-caco3-2" fill="var(--solid-fill)" stroke="var(--on-surface-variant)" stroke-width="1">
+                <polygon points="82,215 90,208 98,215"/>
+                <polygon points="164,215 173,209 182,215"/>
+              </g>
+
+              <!-- pH probe -->
+              <rect x="122" y="42" width="14" height="145" rx="3" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.8"/>
+              <circle cx="129" cy="189" r="6" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="1.5"/>
+              <path d="M 129 42 L 129 22 L 295 22 L 295 78" fill="none" stroke="var(--outline)" stroke-width="2.2" stroke-linejoin="round"/>
+
+              <!-- pH meter box -->
+              <rect x="238" y="78" width="158" height="92" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+              <text x="317" y="98" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface-variant)">pH-MÈTRE</text>
+              <rect x="252" y="106" width="130" height="38" rx="3" fill="var(--secondary)"/>
+              <text id="svg-ph-readout" x="317" y="131" text-anchor="middle" font-family="var(--font-label)" font-size="16" font-weight="600" fill="var(--on-primary)">pH = 1,00</text>
+              <text id="svg-nh-readout" x="317" y="160" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">n(H⁺) = 10,0 mmol</text>
+
+              <!-- Labels -->
+              <text x="206" y="155" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">Sonde pH</text>
+              <text x="206" y="196" font-family="var(--font-body)" font-size="12" fill="var(--on-surface)">Solution V = 100 mL</text>
+            </svg>
+          </div>
+          <p class="chart-caption">
+            La sonde pH-mètre mesure $\text{pH}(t) = -\log\left([\text{H}^+](t)/c^\circ\right)$, ce qui permet d'en déduire la quantité restante $n_{\text{H}^+}(t) = 10^{-\text{pH}(t)} \times V$.
+          </p>
+        </article>
+      </div>
+
+      <!-- Time scrubber -->
+      <div class="scrubber-panel card-wrapper">
+        <div class="scrubber-row">
+          <div class="control-field">
+            <label class="control-label" for="exp-time-slider">
+              Explorer l'avancement temporel : date $t =$ <span id="exp-time-label">0</span> s
+            </label>
+            <input type="range" id="exp-time-slider" min="0" max="100" step="10" value="0" oninput="updateApparatusTime(this.value)">
+          </div>
+          <div class="live-metrics">
+            <div class="live-metric gold">
+              <div class="kpi-label">$P_{\text{CO}_2}$ mesurée</div>
+              <div class="live-metric-val" id="live-pco2">0 Pa</div>
+            </div>
+            <div class="live-metric">
+              <div class="kpi-label">$n_{\text{H}^+}$ restante</div>
+              <div class="live-metric-val" id="live-nh">10,0 mmol</div>
+            </div>
+            <div class="live-metric green">
+              <div class="kpi-label">Avancement $x(t)$</div>
+              <div class="live-metric-val" id="live-x">0,00 mmol</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02 : EXPÉRIENCE 1 (MANOMÉTRIE — Q1 & Q2) -->
+    <section aria-labelledby="sec-exp1-title">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">02 · Expérience 1</span>
+          <span class="dossier-meta">Suivi par manométrie · Questions 1 et 2</span>
+        </div>
+      </div>
+      <h2 class="section-title" id="sec-exp1-title">Exploitation des mesures de pression et tableau d'avancement</h2>
+
+      <div class="table-wrap">
+        <table class="data-table" aria-label="Tableau des mesures manométriques en fonction du temps">
+          <thead>
+            <tr>
+              <th scope="row">$t\text{ (s)}$</th>
+              <th>0</th><th>10</th><th>20</th><th>30</th><th>40</th><th>50</th><th>60</th><th>70</th><th>80</th><th>90</th><th>100</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">$P_{\text{CO}_2}\text{ (Pa)}$</th>
+              <td>0</td><td>1250</td><td>2280</td><td>3320</td><td>4120</td><td>4880</td><td>5560</td><td>6090</td><td>6540</td><td>6940</td><td>7170</td>
+            </tr>
+            <tr>
+              <th scope="row">$n_{\text{CO}_2}\text{ (mmol)}$</th>
+              <td>0</td><td>0,50</td><td>0,92</td><td>1,34</td><td>1,66</td><td class="missing-cell" id="cell-q1-val">?</td><td>2,25</td><td>2,46</td><td>2,64</td><td>2,80</td><td>2,90</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- QUESTION 1 -->
+      <article class="question-block" id="q1-block">
+        <div class="question-header">
+          <div class="question-id-group">
+            <span class="index-num">Q1</span>
+            <h3 class="question-title">Calcul de la quantité de matière $n_{\text{CO}_2}$ à $t = 50\text{ s}$</h3>
+          </div>
+          <span class="points-badge">3 points</span>
+        </div>
+
+        <div class="enonce-box">
+          <p>
+            En appliquant la relation des gaz parfaits $P \times V_{\text{gaz}} = n \times R \times T$, calculer la quantité de matière de dioxyde de carbone $n_{\text{CO}_2}(g)$ à $t = 50\text{ s}$ et compléter le graphique.
+          </p>
+        </div>
+
+        <div class="rappel-cours">
+          <div class="rappel-title">
+            <i data-lucide="book-open" aria-hidden="true"></i>
+            Rappel de cours clé — Équation d'état des gaz parfaits
+          </div>
+          <p>
+            Dans la loi $P \cdot V_{\text{gaz}} = n \cdot R \cdot T$, toutes les grandeurs doivent impérativement être exprimées dans le <strong>Système International (S.I.)</strong> lorsque $R = 8{,}31\text{ J}\cdot\text{mol}^{-1}\cdot\text{K}^{-1}$ :
+          </p>
+          <ul>
+            <li>Pression $P$ en pascals ($\text{Pa}$) ;</li>
+            <li>Volume gazeux $V_{\text{gaz}}$ en mètres cubes ($\text{m}^3$), avec $1\text{ L} = 10^{-3}\text{ m}^3$ ;</li>
+            <li>Température absolue $T$ en kelvins ($\text{K}$), avec $T(\text{K}) = \theta(^\circ\text{C}) + 273{,}15$ (ici $T = 298\text{ K}$) ;</li>
+            <li>Quantité de matière $n$ obtenue en moles ($\text{mol}$), à convertir ensuite en $\text{mmol}$ ($1\text{ mol} = 10^3\text{ mmol}$).</li>
+          </ul>
+        </div>
+
+        <div class="check-widget">
+          <div class="control-field">
+            <label class="control-label" for="q1-guess-input">Tester votre calcul $n_{\text{CO}_2}(50\text{ s})$ en mmol</label>
+            <input type="text" inputmode="decimal" id="q1-guess-input" class="input-field" placeholder="ex : 1,97">
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="verifyQ1()">Vérifier</button>
+          <span class="feedback-inline" id="q1-feedback" aria-live="polite"></span>
+        </div>
+
+        <details class="answer-disclosure" data-q="1" ontoggle="onToggleAnswer(this)">
+          <summary>
+            <span class="summary-left">
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              Afficher la réponse rédigée — Question 1
+            </span>
+            <span class="summary-status">Corrigé détaillé</span>
+          </summary>
+          <div class="answer-body">
+            <div class="answer-step">
+              <div class="answer-step-label">1. Expression littérale</div>
+              <p>On isole la quantité de matière $n_{\text{CO}_2}$ à partir de l'équation d'état des gaz parfaits :</p>
+              <p>$$n_{\text{CO}_2} = \frac{P_{\text{CO}_2} \times V_{\text{gaz}}}{R \times T}$$</p>
+            </div>
+            <div class="answer-step">
+              <div class="answer-step-label">2. Conversion des données à $t = 50\text{ s}$</div>
+              <p>
+                D'après le tableau, à $t = 50\text{ s}$, $P_{\text{CO}_2} = 4880\text{ Pa}$.<br>
+                On convertit le volume gazeux : $V_{\text{gaz}} = 1{,}0\text{ L} = 1{,}0 \times 10^{-3}\text{ m}^3$.<br>
+                On rappelle $R = 8{,}31\text{ S.I.}$ et $T = 298\text{ K}$.
+              </p>
+            </div>
+            <div class="answer-step">
+              <div class="answer-step-label">3. Application numérique</div>
+              <p>$$n_{\text{CO}_2}(50\text{ s}) = \frac{4880 \times 1{,}0 \times 10^{-3}}{8{,}31 \times 298} = \frac{4{,}88}{2476{,}38} \approx 1{,}97 \times 10^{-3}\text{ mol}$$</p>
+            </div>
+            <div class="result-callout">
+              Conclusion : À $t = 50\text{ s}$, on obtient $n_{\text{CO}_2} = 1{,}97\text{ mmol}$ (cohérent avec l'encadrement entre $1{,}66\text{ mmol}$ à $40\text{ s}$ et $2{,}25\text{ mmol}$ à $60\text{ s}$). Ce point est placé sur la courbe $n(\text{CO}_2) = f(t)$ dans la section 04.
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <!-- QUESTION 2 -->
+      <article class="question-block" id="q2-block" style="margin-top: var(--space-lg);">
+        <div class="question-header">
+          <div class="question-id-group">
+            <span class="index-num">Q2</span>
+            <h3 class="question-title">Tableau d'avancement et relation entre $x$ et $n_{\text{CO}_2}(g)$</h3>
+          </div>
+          <span class="points-badge">3 points</span>
+        </div>
+
+        <div class="enonce-box">
+          <p>a) Dresser le tableau d'évolution de la réaction.</p>
+          <p>b) En déduire une relation entre l'avancement $x$ et $n_{\text{CO}_2}(g)$.</p>
+        </div>
+
+        <div class="rappel-cours">
+          <div class="rappel-title">
+            <i data-lucide="book-open" aria-hidden="true"></i>
+            Rappel de cours clé — Avancement d'une réaction chimique
+          </div>
+          <p>
+            L'avancement $x$ (en mol ou mmol) mesure l'évolution du système. Pour une espèce d'équation stœchiométrique $a\,\text{A} + b\,\text{B} \to c\,\text{C} + d\,\text{D}$ : les quantités de réactifs diminuent de $a\cdot x$ et $b\cdot x$, tandis que celles des produits augmentent de $c\cdot x$ et $d\cdot x$. L'eau $\text{H}_2\text{O}(l)$, en tant que solvant aqueux, est notée « en excès ».
+          </p>
+        </div>
+
+        <details class="answer-disclosure" data-q="2" ontoggle="onToggleAnswer(this)">
+          <summary>
+            <span class="summary-left">
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              Afficher la réponse rédigée — Question 2
+            </span>
+            <span class="summary-status">Corrigé détaillé</span>
+          </summary>
+          <div class="answer-body">
+            <div class="answer-step">
+              <div class="answer-step-label">a) Tableau d'avancement (quantités en mol ou mmol)</div>
+              <p>On note $n_0(\text{CaCO}_3)$ la quantité initiale de carbonate de calcium solide (en excès, comme indiqué plus loin à la question 6) et $n_{A0}$ la quantité initiale d'ions $\text{H}^+(aq)$.</p>
+              <div class="table-wrap">
+                <table class="avancement-table">
+                  <thead>
+                    <tr>
+                      <th>Équation</th>
+                      <th>$\text{CaCO}_3(s)$</th>
+                      <th>$+ \quad 2\,\text{H}^+(aq)$</th>
+                      <th>$\longrightarrow$</th>
+                      <th>$\text{CO}_2(g)$</th>
+                      <th>$+ \quad \text{H}_2\text{O}(l)$</th>
+                      <th>$+ \quad \text{Ca}^{2+}(aq)$</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>État initial ($t = 0$, $x = 0$)</td>
+                      <td>$n_0(\text{CaCO}_3)$</td>
+                      <td>$n_{A0}$</td>
+                      <td>—</td>
+                      <td>$0$</td>
+                      <td>Excès</td>
+                      <td>$0$</td>
+                    </tr>
+                    <tr>
+                      <td>En cours ($t$, avancement $x$)</td>
+                      <td>$n_0(\text{CaCO}_3) - x$</td>
+                      <td>$n_{A0} - 2x$</td>
+                      <td>—</td>
+                      <td>$x$</td>
+                      <td>Excès</td>
+                      <td>$x$</td>
+                    </tr>
+                    <tr>
+                      <td>État final ($t_f$, avancement $x_f$)</td>
+                      <td>$n_0(\text{CaCO}_3) - x_f$</td>
+                      <td>$n_{A0} - 2x_f$</td>
+                      <td>—</td>
+                      <td>$x_f$</td>
+                      <td>Excès</td>
+                      <td>$x_f$</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="answer-step">
+              <div class="answer-step-label">b) Relation entre l'avancement $x$ et $n_{\text{CO}_2}(g)$</div>
+              <p>
+                À la ligne « En cours de transformation », la colonne du dioxyde de carbone indique directement (coefficient stœchiométrique égal à $1$, état initial nul) :
+              </p>
+            </div>
+            <div class="result-callout">
+              À tout instant $t$, l'avancement est égal à la quantité de matière de dioxyde de carbone formée : $x(t) = n_{\text{CO}_2}(t)$.
+            </div>
+          </div>
+        </details>
+      </article>
+    </section>
+
+    <!-- SECTION 03 : EXPÉRIENCE 2 (SUIVI DES IONS H+ — Q3, Q4 & Q5) -->
+    <section aria-labelledby="sec-exp2-title">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">03 · Expérience 2</span>
+          <span class="dossier-meta">Suivi des ions $\text{H}^+(aq)$ · Questions 3, 4 et 5</span>
+        </div>
+      </div>
+      <h2 class="section-title" id="sec-exp2-title">Suivi du réactif limitant en solution et vérification croisée</h2>
+
+      <div class="table-wrap">
+        <table class="data-table" aria-label="Tableau des quantités d'ions H+ en fonction du temps">
+          <thead>
+            <tr>
+              <th scope="row">$t\text{ (s)}$</th>
+              <th>0</th><th>10</th><th>20</th><th>30</th><th>40</th><th>50</th><th>60</th><th>70</th><th>80</th><th>90</th><th>100</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">$n_{\text{H}^+}\text{ (mmol)}$</th>
+              <td>10,0</td><td>8,99</td><td>8,16</td><td>7,32</td><td>6,67</td><td>6,06</td><td>5,51</td><td>5,08</td><td>4,72</td><td>4,40</td><td>4,21</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- QUESTION 3 -->
+      <article class="question-block" id="q3-block">
+        <div class="question-header">
+          <div class="question-id-group">
+            <span class="index-num">Q3</span>
+            <h3 class="question-title">Quantité initiale $n_{A0}$ d'ions $\text{H}^+(aq)$ et pH initial</h3>
+          </div>
+          <span class="points-badge">3 points</span>
+        </div>
+
+        <div class="enonce-box">
+          <p>Montrer que $n_{A0}$, la quantité de matière initiale d'ions $\text{H}^+(aq)$, vaut $10\text{ mmol}$ et que $\text{pH} = 1{,}00$.</p>
+        </div>
+
+        <div class="rappel-cours">
+          <div class="rappel-title">
+            <i data-lucide="book-open" aria-hidden="true"></i>
+            Rappel de cours clé — Concentration d'un acide fort et définition du pH
+          </div>
+          <p>
+            L'acide chlorhydrique $(\text{H}^+(aq) + \text{Cl}^-(aq))$ est un <strong>acide fort</strong> totalement dissocié dans l'eau : la concentration initiale en ions oxonium $\text{H}^+$ (ou $\text{H}_3\text{O}^+$) est égale à la concentration apportée $c$. Ainsi $n_{A0} = c \times V$ et $\text{pH} = -\log\left(\frac{[\text{H}^+]_0}{c^\circ}\right)$ avec $c^\circ = 1{,}0\text{ mol}\cdot\text{L}^{-1}$.
+          </p>
+        </div>
+
+        <details class="answer-disclosure" data-q="3" ontoggle="onToggleAnswer(this)">
+          <summary>
+            <span class="summary-left">
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              Afficher la réponse rédigée — Question 3
+            </span>
+            <span class="summary-status">Corrigé détaillé</span>
+          </summary>
+          <div class="answer-body">
+            <div class="answer-step">
+              <div class="answer-step-label">1. Calcul de $n_{A0}$</div>
+              <p>On convertit le volume de solution en litres : $V = 100\text{ mL} = 0{,}100\text{ L}$.</p>
+              <p>$$n_{A0} = c \times V = 0{,}10\text{ mol}\cdot\text{L}^{-1} \times 0{,}100\text{ L} = 1{,}0 \times 10^{-2}\text{ mol} = 10\text{ mmol}$$</p>
+            </div>
+            <div class="answer-step">
+              <div class="answer-step-label">2. Calcul du pH initial</div>
+              <p>Pour $[\text{H}^+]_0 = c = 0{,}10\text{ mol}\cdot\text{L}^{-1} = 10^{-1{,}00}\text{ mol}\cdot\text{L}^{-1}$ :</p>
+              <p>$$\text{pH} = -\log\left(\frac{[\text{H}^+]_0}{c^\circ}\right) = -\log(0{,}10) = 1{,}00$$</p>
+            </div>
+            <div class="result-callout">
+              Conclusion : On retrouve bien $n_{A0} = 10\text{ mmol}$ et un $\text{pH}$ initial égal à $1{,}00$ (avec deux décimales, cohérent avec les 2 chiffres significatifs de $c = 0{,}10\text{ mol}\cdot\text{L}^{-1}$).
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <!-- QUESTION 4 -->
+      <article class="question-block" id="q4-block" style="margin-top: var(--space-lg);">
+        <div class="question-header">
+          <div class="question-id-group">
+            <span class="index-num">Q4</span>
+            <h3 class="question-title">Relation entre l'avancement $x$, $n_{\text{H}^+}(aq)$ et $n_{A0}$</h3>
+          </div>
+          <span class="points-badge">3 points</span>
+        </div>
+
+        <div class="enonce-box">
+          <p>Trouver la relation entre l'avancement $x$, $n_{\text{H}^+}(aq)$ et $n_{A0}$ (quantité de matière initiale d'ions $\text{H}^+(aq)$).</p>
+        </div>
+
+        <div class="rappel-cours">
+          <div class="rappel-title">
+            <i data-lucide="book-open" aria-hidden="true"></i>
+            Rappel de cours clé — Attention au coefficient stœchiométrique $2$
+          </div>
+          <p>
+            À chaque fois que l'avancement augmente de $x$, il disparaît <strong>$2x$ moles</strong> d'ions $\text{H}^+(aq)$ d'après l'équation $\text{CaCO}_3(s) + \mathbf{2}\,\text{H}^+(aq) \to \dots$. Oublier ce facteur $2$ est l'erreur la plus fréquente au baccalauréat.
+          </p>
+        </div>
+
+        <details class="answer-disclosure" data-q="4" ontoggle="onToggleAnswer(this)">
+          <summary>
+            <span class="summary-left">
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              Afficher la réponse rédigée — Question 4
+            </span>
+            <span class="summary-status">Corrigé détaillé</span>
+          </summary>
+          <div class="answer-body">
+            <div class="answer-step">
+              <div class="answer-step-label">1. Lecture du tableau d'avancement</div>
+              <p>Dans le tableau d'évolution établi à la question 2, la quantité d'ions $\text{H}^+(aq)$ à l'instant $t$ s'écrit :</p>
+              <p>$$n_{\text{H}^+}(t) = n_{A0} - 2x(t)$$</p>
+            </div>
+            <div class="answer-step">
+              <div class="answer-step-label">2. Expression de $x(t)$ et vérification croisée</div>
+              <p>En isolant l'avancement $x(t)$ :</p>
+              <p>$$2x(t) = n_{A0} - n_{\text{H}^+}(t) \implies x(t) = \frac{n_{A0} - n_{\text{H}^+}(t)}{2}$$</p>
+              <p>Vérification numérique à $t = 50\text{ s}$ : $x(50) = \frac{10{,}0 - 6{,}06}{2} = \frac{3{,}94}{2} = 1{,}97\text{ mmol}$, ce qui est rigoureusement identique à la valeur $n_{\text{CO}_2}(50) = 1{,}97\text{ mmol}$ obtenue par manométrie !</p>
+            </div>
+            <div class="result-callout">
+              Conclusion : $n_{\text{H}^+} = n_{A0} - 2x$, soit $x = \dfrac{n_{A0} - n_{\text{H}^+}}{2}$.
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <!-- QUESTION 5 -->
+      <article class="question-block" id="q5-block" style="margin-top: var(--space-lg);">
+        <div class="question-header">
+          <div class="question-id-group">
+            <span class="index-num">Q5</span>
+            <h3 class="question-title">Tracé de $n_{\text{H}^+}(aq) = f(t)$ sur l'échelle secondaire</h3>
+          </div>
+          <span class="points-badge">3 points</span>
+        </div>
+
+        <div class="enonce-box">
+          <p>Ajouter sur le graphique les points $n_{\text{H}^+}(aq)$ en fonction du temps (échelle secondaire à droite).</p>
+        </div>
+
+        <div class="rappel-cours">
+          <div class="rappel-title">
+            <i data-lucide="book-open" aria-hidden="true"></i>
+            Rappel de cours clé — Lecture sur graphique à double ordonnée
+          </div>
+          <p>
+            Un graphique à deux échelles verticales permet de comparer simultanément un produit qui apparaît ($n_{\text{CO}_2}$ à gauche, de $0$ à $3{,}5\text{ mmol}$) et un réactif qui disparaît ($n_{\text{H}^+}$ à droite, de $0$ à $14\text{ mmol}$). Vérifiez toujours à quel axe vertical correspond chaque courbe avant de lire une coordonnée.
+          </p>
+        </div>
+
+        <details class="answer-disclosure" data-q="5" ontoggle="onToggleAnswer(this)">
+          <summary>
+            <span class="summary-left">
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              Afficher la réponse rédigée — Question 5
+            </span>
+            <span class="summary-status">Corrigé détaillé</span>
+          </summary>
+          <div class="answer-body">
+            <p>
+              Les 11 points expérimentaux $(t\,;\, n_{\text{H}^+})$ sont placés en utilisant l'axe des ordonnées de droite gradué de $0$ à $14\text{ mmol}$ : la courbe démarre à $(0\text{ s}\,;\,10{,}0\text{ mmol})$ et décroît de façon monotone jusqu'à $(100\text{ s}\,;\,4{,}21\text{ mmol})$, tandis que $n_{\text{CO}_2}(t)$ croît de $0$ à $2{,}90\text{ mmol}$ sur l'axe de gauche.
+            </p>
+            <div class="result-callout">
+              Astuce graphique : Utilisez le bouton « Vue double échelle (Q1 &amp; Q5) » dans le graphique interactif ci-dessous pour visualiser exactement ce tracé.
+            </div>
+          </div>
+        </details>
+      </article>
+    </section>
+
+    <!-- SECTION 04 : GRAPHIQUE INTERACTIF, t1/2 & VITESSES (Q6 & Q7) -->
+    <section aria-labelledby="sec-graph-title">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">04 · Exploitation graphique</span>
+          <span class="dossier-meta">Courbes cinétiques, $t_{1/2}$ et tangentes · Questions 6 et 7</span>
+        </div>
+      </div>
+      <h2 class="section-title" id="sec-graph-title">Graphique comparatif interactif : avancement, demi-réaction et vitesses</h2>
+      <p class="section-lead">
+        Basculez entre les quatre vues analytiques pour superposer les deux expériences, construire graphiquement le temps de demi-réaction $t_{1/2}$ et visualiser les tangentes aux dates $t = 0\text{ s}$ et $t = 50\text{ s}$.
+      </p>
+
+      <div class="chart-card">
+        <div class="chart-toolbar">
+          <div class="btn-row" role="tablist" aria-label="Modes d'affichage du graphique cinétique">
+            <button type="button" role="tab" aria-selected="true" class="btn btn-tab active" id="tab-dual" onclick="setChartMode('dual')">Vue double échelle (Q1 &amp; Q5)</button>
+            <button type="button" role="tab" aria-selected="false" class="btn btn-tab" id="tab-adv" onclick="setChartMode('advancement')">Avancement comparé $x(t)$</button>
+            <button type="button" role="tab" aria-selected="false" class="btn btn-tab" id="tab-thalf" onclick="setChartMode('thalf')">Construction de $t_{1/2}$ (Q6)</button>
+            <button type="button" role="tab" aria-selected="false" class="btn btn-tab" id="tab-tangents" onclick="setChartMode('tangents')">Tangentes &amp; Vitesses (Q7)</button>
+          </div>
+          <span class="dossier-meta" id="chart-mode-subtitle">Ordonnée gauche : n(CO₂) · Ordonnée droite : n(H⁺)</span>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="kineticsChart" aria-label="Graphique interactif du suivi temporel"></canvas>
+        </div>
+
+        <div class="tangent-explorer" id="tangent-explorer-panel">
+          <div class="control-field">
+            <label class="control-label" for="tangent-time-slider">
+              Explorateur de tangente locale sur $x(t)$ : date $t =$ <span id="tangent-time-val">50</span> s
+            </label>
+            <input type="range" id="tangent-time-slider" min="0" max="100" step="10" value="50" oninput="updateTangentExplorer(this.value)">
+          </div>
+          <div class="tangent-stats">
+            <div>
+              <div class="kpi-label">Pente $\mathrm{d}x/\mathrm{d}t$</div>
+              <div class="live-metric-val" id="tangent-slope-val">0,0295 mmol/s</div>
+            </div>
+            <div>
+              <div class="kpi-label">Vitesse volumique $v(t)$</div>
+              <div class="live-metric-val" id="tangent-v-val">2,95 × 10⁻⁴ mol·L⁻¹·s⁻¹</div>
+            </div>
+          </div>
+        </div>
+        <p class="chart-caption" id="chart-caption-text">
+          Source : relevés expérimentaux du devoir 6C ($V = 0{,}100\text{ L}$, $T = 298\text{ K}$). La valeur calculée à $t = 50\text{ s}$ ($n_{\text{CO}_2} = 1{,}97\text{ mmol}$) s'aligne sur la courbe lisse.
+        </p>
+      </div>
+
+      <!-- QUESTION 6 -->
+      <article class="question-block" id="q6-block" style="margin-top: var(--space-lg);">
+        <div class="question-header">
+          <div class="question-id-group">
+            <span class="index-num">Q6</span>
+            <h3 class="question-title">Détermination du temps de demi-réaction $t_{1/2}$</h3>
+          </div>
+          <span class="points-badge">2 points</span>
+        </div>
+
+        <div class="enonce-box">
+          <p>La réaction étant totale et le réactif limitant étant $\text{H}^+(aq)$, déterminer le temps de demi-réaction $t_{1/2}$.</p>
+        </div>
+
+        <div class="rappel-cours">
+          <div class="rappel-title">
+            <i data-lucide="book-open" aria-hidden="true"></i>
+            Rappel de cours clé — Temps de demi-réaction $t_{1/2}$
+          </div>
+          <p>
+            Le temps de demi-réaction $t_{1/2}$ est la durée au bout de laquelle l'avancement atteint la moitié de sa valeur finale : $x(t_{1/2}) = \frac{x_f}{2}$. Comme la réaction est <strong>totale</strong>, $x_f = x_{\max}$, valeur déterminée par l'épuisement total du réactif limitant $\text{H}^+(aq)$. Attention : $x_{\max}$ n'est pas forcément atteint à $t = 100\text{ s}$ (fin des mesures) !
+          </p>
+        </div>
+
+        <details class="answer-disclosure" data-q="6" ontoggle="onToggleAnswer(this)">
+          <summary>
+            <span class="summary-left">
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              Afficher la réponse rédigée — Question 6
+            </span>
+            <span class="summary-status">Corrigé détaillé</span>
+          </summary>
+          <div class="answer-body">
+            <div class="answer-step">
+              <div class="answer-step-label">1. Calcul de l'avancement maximal $x_{\max}$</div>
+              <p>Le réactif limitant étant $\text{H}^+(aq)$ et la réaction étant totale, à l'état final :</p>
+              <p>$$n_f(\text{H}^+) = n_{A0} - 2x_{\max} = 0 \implies x_{\max} = \frac{n_{A0}}{2} = \frac{10{,}0\text{ mmol}}{2} = 5{,}0\text{ mmol}$$</p>
+            </div>
+            <div class="answer-step">
+              <div class="answer-step-label">2. Quantités correspondantes à $t = t_{1/2}$</div>
+              <p>Par définition, à $t = t_{1/2}$, on a $x(t_{1/2}) = \frac{x_{\max}}{2} = 2{,}5\text{ mmol}$, soit :</p>
+              <p>$$n_{\text{CO}_2}(t_{1/2}) = 2{,}5\text{ mmol} \qquad \text{et} \qquad n_{\text{H}^+}(t_{1/2}) = 10{,}0 - 2 \times 2{,}5 = 5{,}0\text{ mmol}$$</p>
+            </div>
+            <div class="answer-step">
+              <div class="answer-step-label">3. Lecture graphique (vérifiable sur le mode « Construction de $t_{1/2}$ »)</div>
+              <p>
+                Sur la courbe $n_{\text{CO}_2}(t)$, l'ordonnée $2{,}50\text{ mmol}$ se situe juste après $t = 70\text{ s}$ ($2{,}46\text{ mmol}$) et avant $t = 80\text{ s}$ ($2{,}64\text{ mmol}$). Par interpolation linéaire :
+                $$t_{1/2} \approx 70 + 10 \times \frac{2{,}50 - 2{,}46}{2{,}64 - 2{,}46} \approx 72\text{ s}$$
+                On lit la même valeur sur la courbe $n_{\text{H}^+}(t)$ pour l'ordonnée $5{,}00\text{ mmol}$.
+              </p>
+            </div>
+            <div class="result-callout">
+              Conclusion : Le temps de demi-réaction vaut $t_{1/2} \approx 72\text{ s}$ (lecture graphique acceptée entre $71\text{ s}$ et $73\text{ s}$).
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <!-- QUESTION 7 -->
+      <article class="question-block" id="q7-block" style="margin-top: var(--space-lg);">
+        <div class="question-header">
+          <div class="question-id-group">
+            <span class="index-num">Q7</span>
+            <h3 class="question-title">Évaluation graphique des vitesses volumiques à $t = 0\text{ s}$ et $t = 50\text{ s}$</h3>
+          </div>
+          <span class="points-badge">3 points</span>
+        </div>
+
+        <div class="enonce-box">
+          <p>Évaluer grâce au graphique la vitesse volumique de réaction aux dates $t = 0\text{ s}$ et $t = 50\text{ s}$ en $\text{mol}\cdot\text{L}^{-1}\cdot\text{s}^{-1}$.</p>
+        </div>
+
+        <div class="rappel-cours">
+          <div class="rappel-title">
+            <i data-lucide="book-open" aria-hidden="true"></i>
+            Rappel de cours clé — Vitesse volumique de réaction
+          </div>
+          <p>
+            La vitesse volumique de réaction est définie par $v(t) = \dfrac{1}{V} \cdot \dfrac{\mathrm{d}x}{\mathrm{d}t}(t)$, où <strong>$V = 0{,}100\text{ L}$</strong> est le volume du milieu réactionnel liquide (et non $V_{\text{gaz}}$ !). Graphiquement, $\dfrac{\mathrm{d}x}{\mathrm{d}t}(t)$ est le coefficient directeur de la tangente à la courbe $x(t)$ à la date $t$. Pour obtenir $v$ en $\text{mol}\cdot\text{L}^{-1}\cdot\text{s}^{-1}$, pensez à convertir $\Delta x$ de $\text{mmol}$ en $\text{mol}$ ($1\text{ mmol} = 10^{-3}\text{ mol}$).
+          </p>
+        </div>
+
+        <details class="answer-disclosure" data-q="7" ontoggle="onToggleAnswer(this)">
+          <summary>
+            <span class="summary-left">
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              Afficher la réponse rédigée — Question 7
+            </span>
+            <span class="summary-status">Corrigé détaillé</span>
+          </summary>
+          <div class="answer-body">
+            <div class="answer-step">
+              <div class="answer-step-label">1. Relation entre $v(t)$ et la courbe $n_{\text{CO}_2}(t)$</div>
+              <p>Puisque $x(t) = n_{\text{CO}_2}(t)$, la vitesse volumique de réaction s'écrit :</p>
+              <p>$$v(t) = \frac{1}{V} \cdot \frac{\mathrm{d}n_{\text{CO}_2}}{\mathrm{d}t}(t)$$</p>
+              <p>Elle peut également s'exprimer via la disparition de $\text{H}^+$ : $v(t) = -\dfrac{1}{2V} \cdot \dfrac{\mathrm{d}n_{\text{H}^+}}{\mathrm{d}t}(t)$.</p>
+            </div>
+            <div class="answer-step">
+              <div class="answer-step-label">2. Évaluation à $t = 0\text{ s}$</div>
+              <p>
+                On trace la tangente à la courbe $n_{\text{CO}_2}(t)$ à l'origine $(0\text{ s}\,;\,0\text{ mmol})$. En choisissant un second point éloigné sur cette tangente, par exemple $(50\text{ s}\,;\,2{,}65\text{ mmol})$ :
+              </p>
+              <p>$$\left(\frac{\mathrm{d}x}{\mathrm{d}t}\right)_0 \approx \frac{(2{,}65 - 0) \times 10^{-3}\text{ mol}}{50 - 0\text{ s}} = 5{,}3 \times 10^{-5}\text{ mol}\cdot\text{s}^{-1}$$</p>
+              <p>$$v(0) = \frac{5{,}3 \times 10^{-5}}{0{,}100} \approx 5{,}3 \times 10^{-4}\text{ mol}\cdot\text{L}^{-1}\cdot\text{s}^{-1}$$</p>
+            </div>
+            <div class="answer-step">
+              <div class="answer-step-label">3. Évaluation à $t = 50\text{ s}$</div>
+              <p>
+                La tangente en $t = 50\text{ s}$ est pratiquement parallèle à la corde joignant les points symétriques $t = 40\text{ s}$ ($1{,}66\text{ mmol}$) et $t = 60\text{ s}$ ($2{,}25\text{ mmol}$) :
+              </p>
+              <p>$$\left(\frac{\mathrm{d}x}{\mathrm{d}t}\right)_{50} \approx \frac{(2{,}25 - 1{,}66) \times 10^{-3}\text{ mol}}{60 - 40\text{ s}} = \frac{0{,}59 \times 10^{-3}}{20} = 2{,}95 \times 10^{-5}\text{ mol}\cdot\text{s}^{-1}$$</p>
+              <p>$$v(50) = \frac{2{,}95 \times 10^{-5}}{0{,}100} \approx 3{,}0 \times 10^{-4}\text{ mol}\cdot\text{L}^{-1}\cdot\text{s}^{-1}$$</p>
+            </div>
+            <div class="result-callout">
+              Conclusion : $v(0) \approx 5{,}3 \times 10^{-4}\text{ mol}\cdot\text{L}^{-1}\cdot\text{s}^{-1}$ et $v(50) \approx 3{,}0 \times 10^{-4}\text{ mol}\cdot\text{L}^{-1}\cdot\text{s}^{-1}$. Comme prévu, $v(50) &lt; v(0)$ : la vitesse diminue au cours du temps car la concentration en réactif $\text{H}^+(aq)$ (facteur cinétique) décroît.
+            </div>
+          </div>
+        </details>
+      </article>
+    </section>
+
+    <!-- SECTION 05 : SYNTHÈSE MÉTHODOLOGIQUE -->
+    <section aria-labelledby="sec-synthese-title">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">05 · Méthode</span>
+          <span class="dossier-meta">Points de vigilance pour le baccalauréat</span>
+        </div>
+      </div>
+      <h2 class="section-title" id="sec-synthese-title">Les trois réflexes pour éviter les erreurs classiques</h2>
+
+      <div class="card-grid-3">
+        <article class="pitfall-card">
+          <span class="dossier-meta">Réflexe 01 · Unités S.I.</span>
+          <h3>Convertir $V_{\text{gaz}}$ en $\text{m}^3$</h3>
+          <p>
+            Dans $PV = nRT$, $1{,}0\text{ L}$ vaut $1{,}0 \times 10^{-3}\text{ m}^3$. Laisser $V$ en litres introduit une erreur d'un facteur $1000$ sur $n_{\text{CO}_2}$.
+          </p>
+        </article>
+        <article class="pitfall-card">
+          <span class="dossier-meta">Réflexe 02 · Stœchiométrie</span>
+          <h3>Garder le facteur $2$ sur $\text{H}^+$</h3>
+          <p>
+            L'avancement vérifie $x = n_{\text{CO}_2} = \frac{n_{A0} - n_{\text{H}^+}}{2}$. Donc $x_{\max} = \frac{n_{A0}}{2} = 5{,}0\text{ mmol}$ (et non $10\text{ mmol}$).
+          </p>
+        </article>
+        <article class="pitfall-card">
+          <span class="dossier-meta">Réflexe 03 · Volume réactionnel</span>
+          <h3>Diviser $v(t)$ par $V_{\text{solution}}$</h3>
+          <p>
+            Pour calculer $v = \frac{1}{V}\frac{\mathrm{d}x}{\mathrm{d}t}$, on divise par le volume de solution $V = 0{,}100\text{ L}$ (où a lieu la réaction) et non par $V_{\text{gaz}} = 1{,}0\text{ L}$.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="doc-footer">
+      <span>Source : Épreuve 6C — Suivi cinétique de la réaction entre le carbonate de calcium et l'acide chlorhydrique.</span>
+      <span>Programme de Terminale · Spécialité Physique-Chimie</span>
+    </footer>
+  </main>
+
+  <script>
+    const expData = [
+      { t: 0,   p: 0,    nco2: 0.00, nh: 10.00, ph: 1.00 },
+      { t: 10,  p: 1250, nco2: 0.50, nh: 8.99,  ph: 1.05 },
+      { t: 20,  p: 2280, nco2: 0.92, nh: 8.16,  ph: 1.09 },
+      { t: 30,  p: 3320, nco2: 1.34, nh: 7.32,  ph: 1.14 },
+      { t: 40,  p: 4120, nco2: 1.66, nh: 6.67,  ph: 1.18 },
+      { t: 50,  p: 4880, nco2: 1.97, nh: 6.06,  ph: 1.22 },
+      { t: 60,  p: 5560, nco2: 2.25, nh: 5.51,  ph: 1.26 },
+      { t: 70,  p: 6090, nco2: 2.46, nh: 5.08,  ph: 1.29 },
+      { t: 80,  p: 6540, nco2: 2.64, nh: 4.72,  ph: 1.33 },
+      { t: 90,  p: 6940, nco2: 2.80, nh: 4.40,  ph: 1.36 },
+      { t: 100, p: 7170, nco2: 2.90, nh: 4.21,  ph: 1.38 }
+    ];
+
+    let kineticsChart = null;
+    let currentChartMode = 'dual';
+    let currentTangentTime = 50;
+
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function computeSlopeAtIndex(idx) {
+      if (idx === 0) {
+        return 0.053;
+      }
+      if (idx === expData.length - 1) {
+        const d = expData[idx].nco2 - expData[idx - 1].nco2;
+        const dt = expData[idx].t - expData[idx - 1].t;
+        return d / dt;
+      }
+      const d = expData[idx + 1].nco2 - expData[idx - 1].nco2;
+      const dt = expData[idx + 1].t - expData[idx - 1].t;
+      return d / dt;
+    }
+
+    function updateProgress() {
+      const disclosures = document.querySelectorAll('details.answer-disclosure');
+      let openCount = 0;
+      disclosures.forEach(function (el) {
+        if (el.open) openCount += 1;
+      });
+      const total = disclosures.length;
+      const countEl = document.getElementById('progress-count');
+      const fillEl = document.getElementById('progress-fill');
+      if (countEl) countEl.textContent = `${openCount} / ${total} révélées`;
+      if (fillEl) fillEl.style.width = `${Math.round((openCount / total) * 100)}%`;
+    }
+
+    function onToggleAnswer(detailsEl) {
+      updateProgress();
+      const qNum = detailsEl ? detailsEl.getAttribute('data-q') : null;
+      if (qNum === '1' && detailsEl.open) {
+        const cell = document.getElementById('cell-q1-val');
+        if (cell) {
+          cell.textContent = `1,97`;
+          cell.classList.remove('missing-cell');
+          cell.classList.add('revealed-cell');
+        }
+      }
+    }
+
+    function toggleAllAnswers(shouldOpen) {
+      const disclosures = document.querySelectorAll('details.answer-disclosure');
+      disclosures.forEach(function (el) {
+        el.open = shouldOpen;
+      });
+      const cell = document.getElementById('cell-q1-val');
+      if (cell) {
+        if (shouldOpen) {
+          cell.textContent = `1,97`;
+          cell.classList.remove('missing-cell');
+          cell.classList.add('revealed-cell');
+        } else {
+          cell.textContent = `?`;
+          cell.classList.remove('revealed-cell');
+          cell.classList.add('missing-cell');
+        }
+      }
+      updateProgress();
+    }
+
+    function verifyQ1() {
+      const input = document.getElementById('q1-guess-input');
+      const fb = document.getElementById('q1-feedback');
+      if (!input || !fb) return;
+
+      const raw = input.value.trim().replace(',', '.');
+      const val = parseFloat(raw);
+      fb.className = 'feedback-inline';
+
+      if (isNaN(val)) {
+        fb.classList.add('err');
+        fb.textContent = `Saisissez un nombre en mmol (ex. 1,97).`;
+        return;
+      }
+      if (Math.abs(val - 1.97) <= 0.04) {
+        fb.classList.add('ok');
+        fb.textContent = `Exact : 1,97 mmol (ou 2,0 mmol avec 2 chiffres significatifs).`;
+        const cell = document.getElementById('cell-q1-val');
+        if (cell) {
+          cell.textContent = `1,97`;
+          cell.classList.remove('missing-cell');
+          cell.classList.add('revealed-cell');
+        }
+      } else if (Math.abs(val - 0.00197) <= 0.0002) {
+        fb.classList.add('warn');
+        fb.textContent = `Attention à l'unité : 0,00197 mol = 1,97 mmol.`;
+      } else if (val > 500) {
+        fb.classList.add('err');
+        fb.textContent = `Pensez à convertir V_gaz = 1,0 L en m³ (1,0 × 10⁻³ m³).`;
+      } else {
+        fb.classList.add('err');
+        fb.textContent = `Valeur attendue autour de 1,97 mmol. Ouvrez le corrigé pour le détail.`;
+      }
+    }
+
+    function updateApparatusTime(rawVal) {
+      const tVal = parseInt(rawVal, 10);
+      const item = expData.find(function (d) { return d.t === tVal; }) || expData[0];
+
+      const labelEl = document.getElementById('exp-time-label');
+      const pEl = document.getElementById('live-pco2');
+      const nhEl = document.getElementById('live-nh');
+      const xEl = document.getElementById('live-x');
+      const svgMano = document.getElementById('svg-mano-readout');
+      const svgPh = document.getElementById('svg-ph-readout');
+      const svgNh = document.getElementById('svg-nh-readout');
+      const bubbles = document.getElementById('svg-bubbles');
+      const caco1 = document.getElementById('svg-caco3-1');
+      const caco2 = document.getElementById('svg-caco3-2');
+
+      if (labelEl) labelEl.textContent = `${item.t}`;
+      if (pEl) pEl.textContent = `${item.p} Pa`;
+      if (nhEl) nhEl.textContent = `${item.nh.toFixed(2).replace('.', ',')} mmol`;
+      if (xEl) xEl.textContent = `${item.nco2.toFixed(2).replace('.', ',')} mmol`;
+
+      if (svgMano) svgMano.textContent = `${item.p} Pa`;
+      if (svgPh) svgPh.textContent = `pH = ${item.ph.toFixed(2).replace('.', ',')}`;
+      if (svgNh) svgNh.textContent = `n(H⁺) = ${item.nh.toFixed(2).replace('.', ',')} mmol`;
+
+      if (bubbles) {
+        const opacity = item.t === 0 ? 0.15 : Math.max(0.25, 1 - item.t / 140);
+        bubbles.setAttribute('opacity', opacity.toFixed(2));
+      }
+      const solidScale = Math.max(0.45, 1 - item.nco2 / 6.0);
+      if (caco1) caco1.setAttribute('opacity', solidScale.toFixed(2));
+      if (caco2) caco2.setAttribute('opacity', solidScale.toFixed(2));
+    }
+
+    function buildChartConfig(mode) {
+      const cData1 = getCssToken('--data-1');
+      const cData2 = getCssToken('--data-2');
+      const cData3 = getCssToken('--data-3');
+      const cData4 = getCssToken('--data-4');
+      const cGrid = getCssToken('--outline-variant');
+      const cText = getCssToken('--on-surface');
+      const cMuted = getCssToken('--on-surface-variant');
+      const cFont = getCssToken('--font-label');
+
+      const co2Pts = expData.map(function (d) { return { x: d.t, y: d.nco2 }; });
+      const nhPts = expData.map(function (d) { return { x: d.t, y: d.nh }; });
+      const xFromH = expData.map(function (d) {
+        return { x: d.t, y: Number(((10.0 - d.nh) / 2).toFixed(3)) };
+      });
+
+      const commonScales = {
+        x: {
+          type: 'linear',
+          min: 0,
+          max: 110,
+          ticks: {
+            stepSize: 10,
+            color: cMuted,
+            font: { family: cFont, size: 11 }
+          },
+          title: {
+            display: true,
+            text: `Temps t (s)`,
+            color: cText,
+            font: { family: cFont, size: 12, weight: '600' }
+          },
+          grid: { color: cGrid }
+        }
+      };
+
+      if (mode === 'dual') {
+        return {
+          type: 'line',
+          data: {
+            datasets: [
+              {
+                label: `n(CO₂) formé — Manométrie (axe gauche)`,
+                data: co2Pts,
+                yAxisID: 'yLeft',
+                borderColor: cData2,
+                backgroundColor: cData2,
+                borderWidth: 3,
+                pointRadius: expData.map(function (d) { return d.t === 50 ? 7 : 4; }),
+                pointBackgroundColor: expData.map(function (d) { return d.t === 50 ? cData4 : cData2; }),
+                tension: 0.25
+              },
+              {
+                label: `n(H⁺) restant — Expérience 2 (axe droit)`,
+                data: nhPts,
+                yAxisID: 'yRight',
+                borderColor: cData1,
+                backgroundColor: cData1,
+                borderWidth: 2.5,
+                pointRadius: 4,
+                tension: 0.25
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'nearest', intersect: false },
+            plugins: {
+              legend: {
+                position: 'top',
+                labels: { color: cText, font: { family: cFont, size: 12 } }
+              }
+            },
+            scales: {
+              x: commonScales.x,
+              yLeft: {
+                type: 'linear',
+                position: 'left',
+                min: 0,
+                max: 3.5,
+                ticks: { stepSize: 0.5, color: cData2, font: { family: cFont, size: 11 } },
+                title: {
+                  display: true,
+                  text: `n(CO₂) (mmol)`,
+                  color: cData2,
+                  font: { family: cFont, size: 12, weight: '600' }
+                },
+                grid: { color: cGrid }
+              },
+              yRight: {
+                type: 'linear',
+                position: 'right',
+                min: 0,
+                max: 14,
+                ticks: { stepSize: 2, color: cData1, font: { family: cFont, size: 11 } },
+                title: {
+                  display: true,
+                  text: `n(H⁺) (mmol)`,
+                  color: cData1,
+                  font: { family: cFont, size: 12, weight: '600' }
+                },
+                grid: { drawOnChartArea: false }
+              }
+            }
+          }
+        };
+      }
+
+      if (mode === 'advancement') {
+        return {
+          type: 'line',
+          data: {
+            datasets: [
+              {
+                label: `x(t) = n(CO₂) — Expérience 1`,
+                data: co2Pts,
+                borderColor: cData2,
+                backgroundColor: cData2,
+                borderWidth: 3,
+                pointRadius: 4.5,
+                tension: 0.25
+              },
+              {
+                label: `x(t) = (nA0 - n(H⁺)) / 2 — Expérience 2`,
+                data: xFromH,
+                borderColor: cData1,
+                backgroundColor: cData1,
+                borderWidth: 2,
+                borderDash: [6, 4],
+                pointRadius: 3.5,
+                tension: 0.25
+              },
+              {
+                label: `x_max = 5,0 mmol (état final théorique)`,
+                data: [{ x: 0, y: 5.0 }, { x: 110, y: 5.0 }],
+                borderColor: cData3,
+                borderWidth: 1.5,
+                borderDash: [4, 4],
+                pointRadius: 0
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'top',
+                labels: { color: cText, font: { family: cFont, size: 12 } }
+              }
+            },
+            scales: {
+              x: commonScales.x,
+              y: {
+                min: 0,
+                max: 5.5,
+                ticks: { stepSize: 0.5, color: cMuted, font: { family: cFont, size: 11 } },
+                title: {
+                  display: true,
+                  text: `Avancement x (mmol)`,
+                  color: cText,
+                  font: { family: cFont, size: 12, weight: '600' }
+                },
+                grid: { color: cGrid }
+              }
+            }
+          }
+        };
+      }
+
+      if (mode === 'thalf') {
+        return {
+          type: 'line',
+          data: {
+            datasets: [
+              {
+                label: `x(t) = n(CO₂) (mmol)`,
+                data: co2Pts,
+                borderColor: cData2,
+                backgroundColor: cData2,
+                borderWidth: 3,
+                pointRadius: 4,
+                tension: 0.25
+              },
+              {
+                label: `Seuil x_max / 2 = 2,50 mmol`,
+                data: [{ x: 0, y: 2.5 }, { x: 72.2, y: 2.5 }],
+                borderColor: cData4,
+                borderWidth: 2,
+                borderDash: [6, 4],
+                pointRadius: 0
+              },
+              {
+                label: `t₁/₂ ≈ 72,2 s`,
+                data: [{ x: 72.2, y: 2.5 }, { x: 72.2, y: 0 }],
+                borderColor: cData4,
+                backgroundColor: cData4,
+                borderWidth: 2,
+                borderDash: [6, 4],
+                pointRadius: [7, 4]
+              },
+              {
+                label: `x_max = 5,00 mmol`,
+                data: [{ x: 0, y: 5.0 }, { x: 110, y: 5.0 }],
+                borderColor: cData3,
+                borderWidth: 1.5,
+                borderDash: [3, 3],
+                pointRadius: 0
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'top',
+                labels: { color: cText, font: { family: cFont, size: 12 } }
+              }
+            },
+            scales: {
+              x: commonScales.x,
+              y: {
+                min: 0,
+                max: 5.5,
+                ticks: { stepSize: 0.5, color: cMuted, font: { family: cFont, size: 11 } },
+                title: {
+                  display: true,
+                  text: `Avancement x (mmol)`,
+                  color: cText,
+                  font: { family: cFont, size: 12, weight: '600' }
+                },
+                grid: { color: cGrid }
+              }
+            }
+          }
+        };
+      }
+
+      // mode === 'tangents'
+      const idx = expData.findIndex(function (d) { return d.t === currentTangentTime; });
+      const pt = expData[idx >= 0 ? idx : 5];
+      const slope = computeSlopeAtIndex(idx >= 0 ? idx : 5);
+
+      const tMin = Math.max(0, pt.t - 25);
+      const tMax = Math.min(105, pt.t + 25);
+      const tanActivePts = [
+        { x: tMin, y: pt.nco2 + slope * (tMin - pt.t) },
+        { x: pt.t, y: pt.nco2 },
+        { x: tMax, y: pt.nco2 + slope * (tMax - pt.t) }
+      ];
+
+      const tan0Pts = [
+        { x: 0, y: 0 },
+        { x: 60, y: 0.053 * 60 }
+      ];
+
+      return {
+        type: 'line',
+        data: {
+          datasets: [
+            {
+              label: `Courbe expérimentale x(t) = n(CO₂)`,
+              data: co2Pts,
+              borderColor: cData2,
+              backgroundColor: cData2,
+              borderWidth: 3,
+              pointRadius: 4,
+              tension: 0.25
+            },
+            {
+              label: `Tangente référence à t = 0 s (pente 0,053 mmol/s)`,
+              data: tan0Pts,
+              borderColor: cData1,
+              borderWidth: 2,
+              borderDash: [5, 4],
+              pointRadius: 0
+            },
+            {
+              label: `Tangente mobile à t = ${pt.t} s (pente ${slope.toFixed(4).replace('.', ',')} mmol/s)`,
+              data: tanActivePts,
+              borderColor: cData4,
+              backgroundColor: cData4,
+              borderWidth: 2.5,
+              pointRadius: [0, 7, 0]
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'top',
+              labels: { color: cText, font: { family: cFont, size: 12 } }
+            }
+          },
+          scales: {
+            x: commonScales.x,
+            y: {
+              min: 0,
+              max: 3.5,
+              ticks: { stepSize: 0.5, color: cMuted, font: { family: cFont, size: 11 } },
+              title: {
+                display: true,
+                text: `Avancement x(t) = n(CO₂) (mmol)`,
+                color: cText,
+                font: { family: cFont, size: 12, weight: '600' }
+              },
+              grid: { color: cGrid }
+            }
+          }
+        }
+      };
+    }
+
+    function renderKineticsChart() {
+      const canvas = document.getElementById('kineticsChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      const cfg = buildChartConfig(currentChartMode);
+      if (kineticsChart) {
+        kineticsChart.destroy();
+      }
+      kineticsChart = new Chart(canvas.getContext('2d'), cfg);
+    }
+
+    function setChartMode(mode) {
+      currentChartMode = mode;
+      const tabIds = ['tab-dual', 'tab-adv', 'tab-thalf', 'tab-tangents'];
+      const modeMap = { dual: 'tab-dual', advancement: 'tab-adv', thalf: 'tab-thalf', tangents: 'tab-tangents' };
+      tabIds.forEach(function (id) {
+        const el = document.getElementById(id);
+        const isActive = id === modeMap[mode];
+        if (el) {
+          el.classList.toggle('active', isActive);
+          el.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        }
+      });
+
+      const subEl = document.getElementById('chart-mode-subtitle');
+      const capEl = document.getElementById('chart-caption-text');
+      const expPanel = document.getElementById('tangent-explorer-panel');
+
+      if (mode === 'dual') {
+        if (subEl) subEl.textContent = `Ordonnée gauche : n(CO₂) · Ordonnée droite : n(H⁺)`;
+        if (capEl) capEl.textContent = `Le point rouge à t = 50 s correspond à n(CO₂) = 1,97 mmol calculé à la question 1.`;
+        if (expPanel) expPanel.style.display = 'none';
+      } else if (mode === 'advancement') {
+        if (subEl) subEl.textContent = `Superposition x_mano(t) et x_H+(t)`;
+        if (capEl) capEl.textContent = `Les deux méthodes de suivi conduisent exactement aux mêmes valeurs d'avancement x(t).`;
+        if (expPanel) expPanel.style.display = 'none';
+      } else if (mode === 'thalf') {
+        if (subEl) subEl.textContent = `x_max = 5,00 mmol · x(t₁/₂) = 2,50 mmol`;
+        if (capEl) capEl.textContent = `L'intersection avec x = 2,50 mmol donne graphiquement t₁/₂ ≈ 72,2 s.`;
+        if (expPanel) expPanel.style.display = 'none';
+      } else if (mode === 'tangents') {
+        if (subEl) subEl.textContent = `Tangentes locales : v(t) = (1/V) · (dx/dt) avec V = 0,100 L`;
+        if (capEl) capEl.textContent = `Déplacez le curseur ci-dessous pour comparer la pente initiale et celle à t = 50 s.`;
+        if (expPanel) expPanel.style.display = 'grid';
+      }
+      renderKineticsChart();
+    }
+
+    function updateTangentExplorer(rawVal) {
+      const tVal = parseInt(rawVal, 10);
+      currentTangentTime = tVal;
+      const idx = expData.findIndex(function (d) { return d.t === tVal; });
+      const slope = computeSlopeAtIndex(idx >= 0 ? idx : 5); // mmol/s
+      const vMol = (slope * 1e-3) / 0.100; // mol/L/s
+
+      const tLabel = document.getElementById('tangent-time-val');
+      const sLabel = document.getElementById('tangent-slope-val');
+      const vLabel = document.getElementById('tangent-v-val');
+
+      if (tLabel) tLabel.textContent = `${tVal}`;
+      if (sLabel) sLabel.textContent = `${slope.toFixed(4).replace('.', ',')} mmol/s`;
+      if (vLabel) vLabel.textContent = `${(vMol * 1e4).toFixed(2).replace('.', ',')} × 10⁻⁴ mol·L⁻¹·s⁻¹`;
+
+      if (currentChartMode === 'tangents') {
+        renderKineticsChart();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+      if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+        lucide.createIcons();
+      }
+      updateApparatusTime(0);
+      updateTangentExplorer(50);
+      setChartMode('dual');
+      updateProgress();
+    });
+  </script>
+</body>
+</html>
