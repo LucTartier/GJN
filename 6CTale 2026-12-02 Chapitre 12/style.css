@@ -1,0 +1,165 @@
+/* CSS style for Chemistry Correction Page */
+:root {
+    --primary-color: #0056b3;
+    --secondary-color: #e6f2ff;
+    --accent-color: #28a745;
+    --dark-color: #2c3e50;
+    --light-bg: #f8f9fa;
+    --border-color: #dee2e6;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 900px;
+    margin: 30px auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+header {
+    text-align: center;
+    border-bottom: 3px solid var(--primary-color);
+    padding-bottom: 15px;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: var(--primary-color);
+    margin: 0 0 10px 0;
+    font-size: 2em;
+}
+
+.subtitle {
+    font-size: 1.1em;
+    color: #6c757d;
+    margin: 0;
+}
+
+.partie {
+    margin-bottom: 40px;
+}
+
+.partie h2 {
+    color: #fff;
+    background-color: var(--primary-color);
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-size: 1.35em;
+    margin-top: 0;
+}
+
+.enonce-box {
+    background-color: var(--secondary-color);
+    border-left: 5px solid var(--primary-color);
+    padding: 15px 20px;
+    border-radius: 4px;
+    margin-bottom: 25px;
+}
+
+.img-container {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.img-container img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.caption {
+    font-size: 0.9em;
+    color: #6c757d;
+    margin-top: 8px;
+    font-style: italic;
+}
+
+.question-block {
+    background: var(--light-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.question-title {
+    font-weight: 600;
+    padding: 14px 18px;
+    background: #edf2f7;
+    color: var(--dark-color);
+    font-size: 1.05em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+details {
+    padding: 0;
+}
+
+summary {
+    padding: 12px 18px;
+    font-weight: bold;
+    color: var(--primary-color);
+    cursor: pointer;
+    user-select: none;
+    background: #fff;
+    transition: background 0.2s ease;
+}
+
+summary:hover {
+    background: #f1f7ff;
+}
+
+.response-content {
+    padding: 20px;
+    background: #fff;
+    border-top: 1px solid var(--border-color);
+}
+
+.rappel-cours {
+    background: #fff9e6;
+    border-left: 4px solid #ffc107;
+    padding: 12px 18px;
+    border-radius: 4px;
+    margin-bottom: 18px;
+}
+
+.rappel-cours h4 {
+    margin: 0 0 8px 0;
+    color: #856404;
+    font-size: 1.05em;
+}
+
+.solution h4 {
+    margin: 0 0 10px 0;
+    color: var(--accent-color);
+    font-size: 1.05em;
+}
+
+ol, ul {
+    padding-left: 22px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+footer {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    color: #888;
+    font-size: 0.9em;
+}

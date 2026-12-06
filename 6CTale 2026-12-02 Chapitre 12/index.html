@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corrigé Détaillé - Chapitre 12 : Les Piles (Terminale C)</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- MathJax 3 configuration avec extension mhchem -->
+    <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        packages: {'[+]': ['mhchem']}
+      },
+      loader: { load: ['[tex]/mhchem'] }
+    };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="tex2jax_process">
+    <div class="container">
+        <header>
+            <h1>Chapitre 12 : Les piles, grandeurs caractéristiques</h1>
+            <p class="subtitle">Contrôle de Chimie - Corrigé détaillé & Rappels de cours (Classe de Terminale)</p>
+        </header>
+
+        <!-- PARTIE 1 -->
+        <section class="partie">
+            <h2>1. La pile en fonctionnement</h2>
+            <div class="enonce-box">
+                <p><strong>Énoncé :</strong> Sur la courbe $U(\text{V})$ en fonction de $I(\text{mA})$, la tension aux bornes d'une pile varie selon une loi affine décroissante : $U = E - r \times I$.</p>
+                <div class="img-container">
+                    <img src="images/courbe_pile.png" alt="Caractéristique U = f(I) d'une pile">
+                    <p class="caption">Figure 1 : Caractéristique tension-courant $U = f(I)$ de la pile.</p>
+                </div>
+            </div>
+
+            <!-- Question 1.1 -->
+            <div class="question-block">
+                <div class="question-title">1. (3pts) Déterminer sur la courbe la f-é-m (force électromotrice) $E$ de la pile. Qu’est-ce qui provoque sa diminution lors de son utilisation ? Que vaudra le quotient de la réaction chimique lorsqu’on aura $E = 0\text{ V}$ ?</div>
+                <details>
+                    <summary>👉 Voir la réponse et le rappel de cours</summary>
+                    <div class="response-content">
+                        <div class="rappel-cours">
+                            <h4>💡 Rappel de cours : Force électromotrice et Équilibre chimique</h4>
+                            <ul>
+                                <li>La <strong>force électromotrice (f.e.m.) $E$</strong> est la tension maximale disponible aux bornes de la pile lorsqu'elle ne débite aucun courant ($I = 0\text{ A}$). On l'appelle aussi tension à vide.</li>
+                                <li><strong>Diminution de $E$ :</strong> Au fur et à mesure que la pile débite du courant, les réactifs se consomment (leur concentration diminue) et les produits se forment (leur concentration augmente). Cela modifie les potentiels d'oxydoréduction des couples en présence.</li>
+                                <li><strong>État final ($E = 0\text{ V}$) :</strong> La pile est usée (ou "morte") lorsque le système chimique atteint l'<strong>état d'équilibre chimique</strong>. À cet instant, le quotient de réaction $Q_r$ devient égal à la constante d'équilibre $K$ de la réaction ($Q_{r,\text{éq}} = K$).</li>
+                            </ul>
+                        </div>
+                        <div class="solution">
+                            <h4>Résolution détaillée :</h4>
+                            <ol>
+                                <li><strong>Détermination graphique de $E$ :</strong> Sur l'axe des ordonnées ($I = 0\text{ mA}$), l'intersection de la droite donne directement la f.e.m. :
+                                    $$\mathbf{E = 1{,}65\text{ V}}$$
+                                </li>
+                                <li><strong>Cause de la diminution :</strong> La baisse de la concentration des réactifs et la hausse de la concentration des produits modifient le quotient de réaction $Q_r$ au cours du fonctionnement, réduisant l'écart entre $Q_r$ et la constante d'équilibre $K$, ce qui diminue la tension à vide $E$.</li>
+                                <li><strong>Valeur du quotient de réaction à $E = 0\text{ V}$ :</strong> Lorsque la f.e.m. s'annule ($E = 0\text{ V}$), le système électrochimique est à l'équilibre. Le quotient de réaction vaut alors la <strong>constante d'équilibre $K$</strong> de la réaction de fonctionnement de la pile :
+                                    $$\mathbf{Q_r = K}$$
+                                </li>
+                            </ol>
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Question 1.2 -->
+            <div class="question-block">
+                <div class="question-title">2. (3pts) Déterminer la valeur de la résistance interne $r$. Pourquoi doit-elle être la plus petite possible ?</div>
+                <details>
+                    <summary>👉 Voir la réponse et le rappel de cours</summary>
+                    <div class="response-content">
+                        <div class="rappel-cours">
+                            <h4>💡 Rappel de cours : Loi d'Ohm pour un générateur et Effet Joule</h4>
+                            <ul>
+                                <li>La relation $U = E - r \cdot I$ est la <strong>loi d'Ohm pour un générateur</strong>. Le coefficient directeur (la pente) de la droite $U = f(I)$ est égal à $-r$.</li>
+                                <li>La résistance interne $r$ provient de la résistance ohmique des électrodes, des solutions électrolytiques et de la résistance de transfert de charge.</li>
+                                <li>Une résistance interne faible est essentielle pour maximiser la tension utile $U$ disponible sous fort courant et minimiser l'échauffement par effet Joule ($P_{\text{Joule}} = r \cdot I^2$).</li>
+                            </ul>
+                        </div>
+                        <div class="solution">
+                            <h4>Résolution détaillée :</h4>
+                            <ol>
+                                <li><strong>Calcul de la résistance interne $r$ :</strong><br>
+                                Prenez deux points connus sur la courbe : $A(I_1 = 0\text{ A}, U_1 = 1{,}65\text{ V})$ et $B(I_2 = 60\text{ mA} = 0{,}060\text{ A}, U_2 = 1{,}35\text{ V})$.<br>
+                                Le coefficient directeur est :
+                                $$\text{pente} = \frac{U_2 - U_1}{I_2 - I_1} = \frac{1{,}35 - 1{,}65}{0{,}060 - 0} = \frac{-0{,}30\text{ V}}{0{,}060\text{ A}} = -5{,}0\ \Omega$$
+                                Comme $\text{pente} = -r$, on en déduit :
+                                $$\mathbf{r = 5{,}0\ \Omega}$$
+                                </li>
+                                <li><strong>Pourquoi $r$ doit être la plus petite possible :</strong>
+                                    <ul>
+                                        <li><strong>Pour maintenir la tension utile :</strong> La tension disponible aux bornes du récepteur $U = E - r \cdot I$ chute d'autant plus que $r$ et $I$ sont élevés. Pour que $U \approx E$, il faut $r$ minimale.</li>
+                                        <li><strong>Pour limiter l'effet Joule :</strong> Une partie de l'énergie chimique est dissipée sous forme de chaleur au sein du générateur ($P_{\text{thermique}} = r \cdot I^2$). Une petite valeur de $r$ optimise le rendement énergétique et évite la surchauffe de la pile.</li>
+                                    </ul>
+                                </li>
+                            </ol>
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Question 1.3 -->
+            <div class="question-block">
+                <div class="question-title">3. (1pt) Que devient l’énergie chimique d’une pile si on la court-circuite ?</div>
+                <details>
+                    <summary>👉 Voir la réponse et le rappel de cours</summary>
+                    <div class="response-content">
+                        <div class="rappel-cours">
+                            <h4>💡 Rappel de cours : Conservation de l'énergie et Court-circuit</h4>
+                            <p>En fonctionnement normal, une pile transforme l'énergie chimique de la réaction redox en <strong>énergie électrique</strong> transférée au circuit extérieur. En cas de court-circuit (liaison directe par un conducteur de résistance quasi nulle), la tension aux bornes devient nulle ($U = 0\text{ V}$).</p>
+                        </div>
+                        <div class="solution">
+                            <h4>Résolution détaillée :</h4>
+                            <p>En court-circuit, aucun récepteur extérieur ne reçoit d'énergie électrique. En vertu du principe de conservation de l'énergie, l'intégralité de l'<strong>énergie chimique</strong> libérée par la réaction d'oxydoréduction est convertie directement à l'intérieur de la pile en <strong>énergie thermique (chaleur)</strong> par effet Joule ($P = r \cdot I_{\text{cc}}^2$). Cela entraîne un échauffement rapide et violent de la pile.</p>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- PARTIE 2 -->
+        <section class="partie">
+            <h2>2. Exercice : Pile au lithium et chlorure de thionyle ($\ce{SOCl2}$)</h2>
+            <div class="enonce-box">
+                <p><strong>Énoncé :</strong> <em>De manière simplifiée,</em> on peut représenter formellement cette pile par : $\ce{\ominus\ Li\ /\ SOCl2\ /\ C\ \oplus}$.</p>
+                <p><strong>Données :</strong></p>
+                <ul>
+                    <li>Potentiels standards : $E^\circ(\ce{Li^+ / Li}) = -3{,}04\text{ V}$, couple $\ce{SOCl2 / Cl^-, S, SO2}$ : potentiel effectif <em>en milieu non aqueux</em> $E^\circ_{\text{eff}} \approx +0{,}62\text{ V}$.</li>
+                    <li>Charge d'un électron $q = -1{,}6 \times 10^{-19}\text{ C}$, $N_A = 6{,}02 \times 10^{23}\text{ mol}^{-1}$.</li>
+                    <li>Masses molaires ($\text{g}\cdot\text{mol}^{-1}$) : $\ce{Li} : 6{,}94$ ; $\ce{S} : 32{,}1$ ; $\ce{O} : 16{,}0$ ; $\ce{Cl} : 35{,}5$.</li>
+                </ul>
+                <div class="img-container">
+                    <img src="images/schema_pile_lithium.png" alt="Schéma de la pile Lithium SOCl2">
+                    <p class="caption">Figure 2 : Schéma de constitution de la pile Lithium / Chlorure de thionyle.</p>
+                </div>
+            </div>
+
+            <!-- Question 2.1 -->
+            <div class="question-block">
+                <div class="question-title">1. (1pt) Écrire l’équation de la réaction se produisant sur l’électrode de lithium.</div>
+                <details>
+                    <summary>👉 Voir la réponse et le rappel de cours</summary>
+                    <div class="response-content">
+                        <div class="rappel-cours">
+                            <h4>💡 Rappel de cours : Anode et Oxydation</h4>
+                            <p>L'<strong>anode</strong> est toujours l'électrode où se produit l'<strong>oxydation</strong> (perte d'électrons). Pour la borne négative $\ominus$, le métal réducteur libère des électrons dans le circuit extérieur.</p>
+                        </div>
+                        <div class="solution">
+                            <h4>Résolution détaillée :</h4>
+                            <p>À la borne négative $\ominus$, le lithium métallique $\ce{Li(s)}$ s'oxyde en ion lithium $\ce{Li^+(aq)}$ en libérant un électron :</p>
+                            $$\mathbf{\ce{Li(s) -> Li^+(aq) + e^-}}$$
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Question 2.2 -->
+            <div class="question-block">
+                <div class="question-title">2. (2pts) Sachant que, sur l’électrode de carbone (inerte), on observe la formation de soufre $\ce{S}$, dioxyde de soufre $\ce{SO2}$ et d'ions $\ce{Cl^-(aq)}$, écrire l’équation de la réaction qui s’y produit.</div>
+                <details>
+                    <summary>👉 Voir la réponse et le rappel de cours</summary>
+                    <div class="response-content">
+                        <div class="rappel-cours">
+                            <h4>💡 Rappel de cours : Cathode et Réduction</h4>
+                            <p>La <strong>cathode</strong> (borne positive $\oplus$) est le siège de la <strong>réduction</strong> (gain d'électrons). L'électrode de carbone est inerte et sert uniquement de collecteur d'électrons pour l'oxydant $\ce{SOCl2(l)}$.</p>
+                        </div>
+                        <div class="solution">
+                            <h4>Résolution détaillée :</h4>
+                            <p>L'espèce réduite est le chlorure de thionyle $\ce{SOCl2(l)}$. Équilibrons la demi-équation électronique étape par étape :</p>
+                            <ol>
+                                <li>Conservation des éléments $\ce{S}$, $\ce{O}$ et $\ce{Cl}$ : $\ce{2 SOCl2 -> S + SO2 + 4 Cl^-}$</li>
+                                <li>Équilibrage des charges avec les électrons $\ce{e^-}$ : 4 charges négatives à droite nécessitent $4\,\ce{e^-}$ à gauche.</li>
+                            </ol>
+                            $$\mathbf{\ce{2 SOCl2(l) + 4 e^- -> S(s) + SO2(g) + 4 Cl^-(aq)}}$$
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Question 2.3 -->
+            <div class="question-block">
+                <div class="question-title">3. (1pt) En déduire l’équation de la réaction de la pile.</div>
+                <details>
+                    <summary>👉 Voir la réponse et le rappel de cours</summary>
+                    <div class="response-content">
+                        <div class="rappel-cours">
+                            <h4>💡 Rappel de cours : Équation-bilan globale</h4>
+                            <p>L'équation bilan globale s'obtient en combinant les deux demi-équations de telle sorte que le nombre d'électrons cédés par le réducteur soit strictement égal au nombre d'électrons captés par l'oxydant.</p>
+                        </div>
+                        <div class="solution">
+                            <h4>Résolution détaillée :</h4>
+                            <p>On multiplie la demi-équation d'oxydation du lithium par 4 et on l'ajoute à la demi-équation de réduction du chlorure de thionyle :</p>
+                            <ul>
+                                <li>$4 \times \left( \ce{Li(s) -> Li^+(aq) + e^-} \right)$</li>
+                                <li>$1 \times \left( \ce{2 SOCl2(l) + 4 e^- -> S(s) + SO2(g) + 4 Cl^-(aq)} \right)$</li>
+                            </ul>
+                            <p>En faisant la somme et en simplifiant les $4\,\ce{e^-}$ :</p>
+                            $$\mathbf{\ce{4 Li(s) + 2 SOCl2(l) -> 4 Li^+(aq) + 4 Cl^-(aq) + S(s) + SO2(g)}}$$
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Question 2.4 -->
+            <div class="question-block">
+                <div class="question-title">4. (1pt) Montrer que la force électromotrice de la pile est proche de $3{,}5\text{ V}$.</div>
+                <details>
+                    <summary>👉 Voir la réponse et le rappel de cours</summary>
+                    <div class="response-content">
+                        <div class="rappel-cours">
+                            <h4>💡 Rappel de cours : Calcul théorique de la f.e.m.</h4>
+                            <p>La force électromotrice standard (ou effective) d'une pile est la différence entre le potentiel du pôle positif (cathode) et le potentiel du pôle négatif (anode) :</p>
+                            $$E = E_{\text{cathode}} - E_{\text{anode}} = E^\circ_{\text{eff}}(\text{Cathode}) - E^\circ(\text{Anode})$$
+                        </div>
+                        <div class="solution">
+                            <h4>Résolution détaillée :</h4>
+                            <p>En utilisant les potentiels fournis dans l'énoncé :</p>
+                            $$E = E^\circ_{\text{eff}}(\ce{SOCl2/Cl^-}) - E^\circ(\ce{Li^+/Li}) = +0{,}62\text{ V} - (-3{,}04\text{ V}) = +0{,}62 + 3{,}04 = \mathbf{3{,}66\text{ V}}$$
+                            <p>Cette valeur théorique à vide ($3{,}66\text{ V}$) est bien très proche de la valeur nominale sous charge de <strong>$3{,}5\text{ V}$</strong> annoncée par les constructeurs pour ces piles au lithium.</p>
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Question 2.5 -->
+            <div class="question-block">
+                <div class="question-title">5. (3pts) Le courant de court-circuit vaut $I_{\text{cc}} = 17{,}5\text{ A}$ ! Faire un schéma avec le schéma équivalent de la pile en court-circuit et déterminer sa résistance interne.</div>
+                <details>
+                    <summary>👉 Voir la réponse et le rappel de cours</summary>
+                    <div class="response-content">
+                        <div class="rappel-cours">
+                            <h4>💡 Rappel de cours : Courant de court-circuit</h4>
+                            <p>Le court-circuit correspond à la connexion des bornes $\ominus$ et $\oplus$ par un conducteur parfait ($R = 0\ \Omega$), rendant la tension $U = 0\text{ V}$. Dans le modèle de Thévenin ($U = E - r \cdot I$), on obtient $0 = E - r \cdot I_{\text{cc}}$, soit $I_{\text{cc}} = \frac{E}{r}$.</p>
+                        </div>
+                        <div class="solution">
+                            <h4>Résolution détaillée :</h4>
+                            <div class="img-container">
+                                <img src="images/schema_equivalent_court_circuit.png" alt="Schéma équivalent court-circuit">
+                                <p class="caption">Figure 3 : Schéma équivalent de la pile en court-circuit.</p>
+                            </div>
+                            <ol>
+                                <li><strong>Calcul de la résistance interne $r$ :</strong><br>
+                                En utilisant $E = 3{,}5\text{ V}$ et $I_{\text{cc}} = 17{,}5\text{ A}$ :
+                                $$r = \frac{E}{I_{\text{cc}}} = \frac{3{,}5\text{ V}}{17{,}5\text{ A}} = \mathbf{0{,}20\ \Omega}$$
+                                </li>
+                                <li><strong>Commentaire :</strong> Cette valeur exceptionnellement faible de $r = 0{,}20\ \Omega$ explique pourquoi ces piles peuvent délivrer des impulsions de courant très élevées ($17{,}5\text{ A}$), adaptées aux dispositifs électroniques à forte puissance massique.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Question 4.1 -->
+            <div class="question-block">
+                <div class="question-title">4.1 (2pts) Si la masse de lithium diminue de $5{,}0\text{ g}$ en $t = 200\text{ heures}$, quelle quantité de matière de $\ce{SO2}$ (en mol) s'est-il formé ?</div>
+                <details>
+                    <summary>👉 Voir la réponse et le rappel de cours</summary>
+                    <div class="response-content">
+                        <div class="rappel-cours">
+                            <h4>💡 Rappel de cours : Stœchiométrie et Masse molaire</h4>
+                            <p>La quantité de matière d'une espèce de masse $m$ est $n = \frac{m}{M}$. Les coefficients stœchiométriques de l'équation-bilan donnent les proportions de réaction entre réactifs et produits.</p>
+                        </div>
+                        <div class="solution">
+                            <h4>Résolution détaillée :</h4>
+                            <ol>
+                                <li><strong>Quantité de matière de lithium consommée $n(\ce{Li})$ :</strong>
+                                    $$n(\ce{Li}) = \frac{\Delta m(\ce{Li})}{M(\ce{Li})} = \frac{5{,}0\text{ g}}{6{,}94\text{ g}\cdot\text{mol}^{-1}} \approx 0{,}7205\text{ mol}$$
+                                </li>
+                                <li><strong>Proportions stœchiométriques :</strong><br>
+                                D'après l'équation-bilan $\ce{4 Li(s) + 2 SOCl2(l) -> 4 Li^+ + 4 Cl^- + S + SO2}$, la consommation de $4\text{ moles}$ de $\ce{Li}$ produit $1\text{ mole}$ de $\ce{SO2}$.
+                                $$n(\ce{SO2}) = \frac{n(\ce{Li})}{4} = \frac{0{,}7205\text{ mol}}{4} \approx \mathbf{0{,}180\text{ mol}} \quad (\text{soit } 0{,}18\text{ mol})$$
+                                </li>
+                            </ol>
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Question 4.2 -->
+            <div class="question-block">
+                <div class="question-title">4.2 (3pts) Quelle quantité d'électrons (en mol) a circulé dans les fils ? Calculer le courant moyen.</div>
+                <details>
+                    <summary>👉 Voir la réponse et le rappel de cours</summary>
+                    <div class="response-content">
+                        <div class="rappel-cours">
+                            <h4>💡 Rappel de cours : Quantité d'électricité et Courant électrique</h4>
+                            <ul>
+                                <li>Chaque mole de lithium libère $1\text{ mole}$ d'électrons ($\ce{Li -> Li^+ + e^-}$), donc $n(\ce{e^-}) = n(\ce{Li})$.</li>
+                                <li>La charge électrique totale débitée est $Q = n(\ce{e^-}) \cdot F = n(\ce{e^-}) \cdot N_A \cdot e$.</li>
+                                <li>L'intensité moyenne du courant est $I = \frac{Q}{\Delta t}$ avec $\Delta t$ exprimé obligatoirement en <strong>secondes ($s$)</strong> ($1\text{ A} = 1\text{ C/s}$).</li>
+                            </ul>
+                        </div>
+                        <div class="solution">
+                            <h4>Résolution détaillée :</h4>
+                            <ol>
+                                <li><strong>Quantité de matière d'électrons $n(\ce{e^-})$ :</strong>
+                                    $$n(\ce{e^-}) = n(\ce{Li}) \approx \mathbf{0{,}720\text{ mol}}$$
+                                </li>
+                                <li><strong>Calcul de la charge électrique totale $Q$ :</strong>
+                                    $$F = N_A \cdot e = 6{,}02 \times 10^{23} \times 1{,}6 \times 10^{-19} \approx 96\ 320\text{ C}\cdot\text{mol}^{-1}$$
+                                    $$Q = n(\ce{e^-}) \times F = 0{,}7205 \times 96\ 320 \approx 69\ 398\text{ C}$$
+                                </li>
+                                <li><strong>Conversion de la durée en secondes :</strong>
+                                    $$\Delta t = 200\text{ h} = 200 \times 3600\text{ s} = 720\ 000\text{ s}$$
+                                </li>
+                                <li><strong>Calcul de l'intensité moyenne du courant $I_{\text{moyen}}$ :</strong>
+                                    $$I_{\text{moyen}} = \frac{Q}{\Delta t} = \frac{69\ 398\text{ C}}{720\ 000\text{ s}} \approx \mathbf{0{,}0964\text{ A}} = \mathbf{96{,}4\text{ mA}}$$
+                                </li>
+                            </ol>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 - Corrigé préparé pour la classe de Terminale C - Chapitre 12 : Les Piles</p>
+        </footer>
+    </div>
+</body>
+</html>
